@@ -1,6 +1,6 @@
-# Smart Buyer: Best Deal Finder
+# Pocketly
 
-A responsive Grade 8 Financial Literacy project-based learning app with 13 shopping and budgeting tools. The bundled interface and script are in `index.html`; `app.js` and `styles.css` mirror its JavaScript and CSS. No build step is required.
+A responsive shopping and budgeting app with 13 tools for comparing prices, evaluating offers, and managing spending. The bundled interface and script are in `index.html`; `app.js` and `styles.css` mirror its JavaScript and CSS. No build step is required.
 
 ## What the app includes
 
@@ -17,8 +17,8 @@ A responsive Grade 8 Financial Literacy project-based learning app with 13 shopp
 11. Bundle-versus-single check.
 12. Fair bank-offer split.
 13. Repair-versus-replace advisor.
-- Add reflections to tool results, save progress in this browser, and print or save a Smart Buyer Report as PDF.
-- Review a glossary, cited research references, financial education links, and a learning disclaimer.
+- Add notes to tool results, save progress in this browser, and print or save a Pocketly report as PDF.
+- Review a glossary, cited research references, consumer finance resources, and a financial disclaimer.
 
 ## Run the app
 
