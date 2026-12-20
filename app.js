@@ -457,6 +457,8 @@
       const textarea = reflection.querySelector("[data-reflection]");
       const headingId = `reflection-heading-${tool.key}`;
       const reflectionId = `reflection-${tool.key}`;
+      reflection.id = `reflection-box-${tool.key}`;
+      reflection.hidden = true;
       reflection.setAttribute("aria-labelledby", headingId);
       reflection.querySelector(".eyebrow").id = headingId;
       question.textContent = tool.question;
@@ -626,6 +628,23 @@
     }
   }
 
+  let reflectionVisible = false;
+
+  function applyReflectionVisibility() {
+    const toggle = byId("reflectionToggle");
+    let activeBox = null;
+    document.querySelectorAll(".tab-panel").forEach((panel) => {
+      const box = panel.querySelector(".reflection-box");
+      if (!box) return;
+      const show = reflectionVisible && !panel.hidden;
+      box.hidden = !show;
+      if (show) activeBox = box;
+    });
+    if (!toggle) return;
+    toggle.setAttribute("aria-pressed", String(reflectionVisible));
+    if (activeBox) toggle.setAttribute("aria-controls", activeBox.id);
+  }
+
   function activateTab(name, focus = false) {
     document.querySelectorAll("[data-tab]").forEach((tab) => {
       const active = tab.dataset.tab === name;
@@ -639,6 +658,7 @@
     document.querySelectorAll("[data-panel]").forEach((panel) => {
       panel.hidden = panel.dataset.panel !== name;
     });
+    applyReflectionVisibility();
   }
 
   const presets = {
@@ -772,6 +792,19 @@
     byId("themeToggle").addEventListener("click", () => {
       setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
     });
+    byId("reflectionToggle").addEventListener("click", () => {
+      reflectionVisible = !reflectionVisible;
+      applyReflectionVisibility();
+      if (reflectionVisible) {
+        document.querySelector(".tab-panel:not([hidden]) .reflection-box")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+    byId("documentationToggle").addEventListener("click", () => {
+      const panel = byId("documentationPanel");
+      panel.hidden = !panel.hidden;
+      byId("documentationToggle").setAttribute("aria-pressed", String(!panel.hidden));
+      if (!panel.hidden) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     document.addEventListener("input", recalculateAll);
     document.addEventListener("change", recalculateAll);
     document.addEventListener("input", recordProgressInteraction);
@@ -892,6 +925,7 @@
 
   function initialize() {
     createReflectionBoxes();
+    applyReflectionVisibility();
     savedProgress = readSavedProgress();
     toolDefinitions.forEach((tool) => {
       const saved = savedProgress.tools[tool.key];
