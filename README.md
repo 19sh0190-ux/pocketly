@@ -89,12 +89,20 @@ The GitHub Actions workflow in `.github/workflows/deploy-pages.yml` deploys the 
 
 For the first deployment, open **Settings → Pages** in the GitHub repository and set **Build and deployment → Source** to **GitHub Actions**. After deployment, the site URL is shown in the workflow run and in **Settings → Pages**.
 
-## Interface motion and credits
+## Interface motion
 
-The interface layers a few open-source interaction patterns onto the vanilla app in `index.html` (no build step, so the standalone download and offline mode keep working):
+A lightweight motion layer is built into `index.html` as plain CSS and JS (no build step, so the standalone download and offline mode keep working):
 
-- [React Bits](https://reactbits.dev) — *BlurText* (hero wordmark), *ShinyText* (header eyebrow and savings total), *CountUp* (savings total), *SpotlightCard* (cursor sheen on panels and cards), *ClickSpark* (click bursts) and *StarBorder* (glint on primary actions).
-- [Watermelon UI](https://ui.watermelon.sh) — *Fluid Tabs* (sliding pill in the tool rail), *Floating Input* (labels float inside fields), *Copy Confirm* (Copy and Share buttons flip to “Copied!”) and *Switch Mode* (sun / moon theme toggle).
+- **Hero intro:** the Pocketly wordmark resolves letter by letter after the loading screen.
+- **Shiny text:** a soft highlight sweeps across the header eyebrow and the savings total.
+- **Rolling counter:** the savings total counts from its previous value to the new one.
+- **Spotlight hover:** a cursor-tracked sheen lights panels, cards and the tool rail.
+- **Click sparks:** short bursts radiate from clicked controls — white and gold in dark mode, black and gold in light mode.
+- **Glint border:** a moving highlight orbits the primary action buttons.
+- **Sliding tabs:** a springy gold pill glides between the 13 tool tabs.
+- **Floating labels:** input labels sit inside the field and float up when focused or filled.
+- **Copy confirmation:** Copy Split Bill and Share summary flip to a green “Copied!” state briefly.
+- **Theme switch:** a sun / moon toggle with a sliding knob for dark and light mode.
 
 All motion is skipped when the visitor prefers reduced motion, and the spark canvas and spotlight are hidden in print.
 
