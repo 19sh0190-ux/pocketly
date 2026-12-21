@@ -89,6 +89,15 @@ The GitHub Actions workflow in `.github/workflows/deploy-pages.yml` deploys the 
 
 For the first deployment, open **Settings → Pages** in the GitHub repository and set **Build and deployment → Source** to **GitHub Actions**. After deployment, the site URL is shown in the workflow run and in **Settings → Pages**.
 
+## Interface motion and credits
+
+The interface layers a few open-source interaction patterns onto the vanilla app in `index.html` (no build step, so the standalone download and offline mode keep working):
+
+- [React Bits](https://reactbits.dev) — *BlurText* (hero wordmark), *ShinyText* (header eyebrow and savings total), *CountUp* (savings total), *SpotlightCard* (cursor sheen on panels and cards), *ClickSpark* (click bursts) and *StarBorder* (glint on primary actions).
+- [Watermelon UI](https://ui.watermelon.sh) — *Fluid Tabs* (sliding pill in the tool rail), *Floating Input* (labels float inside fields), *Copy Confirm* (Copy and Share buttons flip to “Copied!”) and *Switch Mode* (sun / moon theme toggle).
+
+All motion is skipped when the visitor prefers reduced motion, and the spark canvas and spotlight are hidden in print.
+
 ## Related projects
 
 - [Pocketly for Android][android-link] — the same app packaged as an Android app with Capacitor.
